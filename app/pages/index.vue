@@ -1,1 +1,7 @@
-<template></template>
+<template>
+  <h1>main page</h1>
+</template>
+
+<script lang="ts" setup>
+  definePageMeta({ middleware: 'auth' });
+</script>
