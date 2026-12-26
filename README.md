@@ -1,75 +1,47 @@
-# Nuxt Minimal Starter
+# Authentication Demo
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A small Nuxt application demonstrating account registration, sign-in, and protected-page access. It includes a responsive login and sign-up experience backed by a simple server API.
 
-## Setup
+## Features
 
-Make sure to install dependencies:
+- Create an account with a name, email address, and password.
+- Sign in and sign out using an HTTP-only session cookie.
+- Protect the home page and redirect unauthenticated visitors to the login page.
+- Validate credentials on the server and hash passwords with bcrypt.
+- Responsive login and sign-up pages.
+
+## Tech stack
+
+- Nuxt 4 and Vue 3
+- TypeScript
+- Tailwind CSS
+- `bcryptjs`
+
+## Getting started
+
+Install dependencies:
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Start the development server:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Build the application for production:
+## Available scripts
 
-```bash
-# npm
-npm run build
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build |
+| `npm run generate` | Generate a static version of the app |
 
-# pnpm
-pnpm build
+## Demo limitations
 
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Users and sessions are stored in memory. They are lost when the server restarts, and this storage is not suitable for production. Use a persistent database and review the authentication and session configuration before deploying a real application.
