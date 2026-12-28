@@ -1,4 +1,4 @@
-import type { User } from '~/types/auth';
+import type { User } from '~~/shared/types/auth';
 export interface StoredUser {
   user: User;
   password: string;
