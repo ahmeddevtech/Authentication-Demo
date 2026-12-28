@@ -1,4 +1,4 @@
-import { createError, getCookie } from 'h3';
+import { createError, getCookie, getQuery } from 'h3';
 import type {
   CachedGithubPayload,
   GithubProfileData,
@@ -21,23 +21,34 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, statusMessage: 'Unauthorized' });
   }
 
+  const shouldRefresh = getQuery(event).refresh === 'true';
   const cached = globalThis.__githubProfileCache;
-  if (cached && cached.expiresAt > Date.now()) {
+  if (!shouldRefresh && cached && cached.expiresAt > Date.now()) {
     return cached.data;
   }
 
   let data: GithubProfileData;
 
   try {
-    const [githubUser, githubRepos] = await Promise.all([
-      $fetch<GithubUserResponse>('https://api.github.com/users/ahmeddevtech', {
-        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'simple-auth-demo' },
-      }),
-      $fetch<GithubRepoResponse[]>(
-        'https://api.github.com/users/ahmeddevtech/repos?sort=updated&per_page=6&type=owner',
+    const githubUserPromise = $fetch<GithubUserResponse>('https://api.github.com/users/ahmeddevtech', {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'simple-auth-demo' },
+    });
+
+    const githubRepos: GithubRepoResponse[] = [];
+    let page = 1;
+
+    while (true) {
+      const repos = await $fetch<GithubRepoResponse[]>(
+        `https://api.github.com/users/ahmeddevtech/repos?sort=updated&per_page=100&type=owner&page=${page}`,
         { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'simple-auth-demo' } },
-      ),
-    ]);
+      );
+
+      githubRepos.push(...repos);
+      if (repos.length < 100) break;
+      page += 1;
+    }
+
+    const githubUser = await githubUserPromise;
 
     data = {
       profile: {
