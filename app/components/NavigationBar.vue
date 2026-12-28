@@ -19,23 +19,13 @@
           @click="$emit('logout')">
           Logout
         </button>
-        <NuxtLink
-          :to="profileUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm font-semibold text-[#f0f3f6] transition hover:bg-[#21262d]">
+        <div class="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-[#f0f3f6]">
           <span class="hidden max-w-28 truncate sm:inline">{{ displayName }}</span>
-          <img
-            v-if="avatarUrl"
-            :src="avatarUrl"
-            :alt="displayName"
+          <NuxtImg
+            src="/profilePicture.png"
+            :alt="`${displayName} profile`"
             class="h-8 w-8 rounded-full border border-[#30363d] object-cover" />
-          <span
-            v-else
-            class="grid h-8 w-8 place-items-center rounded-full bg-[#30363d] text-xs">
-            {{ displayName.charAt(0).toUpperCase() }}
-          </span>
-        </NuxtLink>
+        </div>
       </div>
     </nav>
   </header>
@@ -44,8 +34,6 @@
 <script setup lang="ts">
 defineProps<{
   displayName: string;
-  avatarUrl?: string;
-  profileUrl: string;
   refreshing?: boolean;
 }>();
 

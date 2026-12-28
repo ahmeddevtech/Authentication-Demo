@@ -2,13 +2,35 @@
   <div class="min-h-screen bg-[#010409] text-[#c9d1d9]">
     <NavigationBar
       :display-name="authUser?.name || githubData?.profile.login || 'User'"
-      :avatar-url="githubData?.profile.avatarUrl"
-      :profile-url="githubData?.profile.profileUrl || 'https://github.com/ahmeddevtech'"
       :refreshing="pending"
       @refresh="refreshGithub"
       @logout="logout" />
 
-    <main class="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8">
+    <main class="mx-auto max-w-[1280px] px-4 pb-6 pt-14 sm:px-6 sm:pt-16 lg:px-8">
+      <div
+        v-if="showWelcome"
+        role="status"
+        aria-live="polite"
+        class="mb-6 flex items-start justify-between gap-4 rounded-lg border border-emerald-800/70 bg-emerald-950/40 px-4 py-4 shadow-sm shadow-emerald-950/20 sm:items-center sm:px-5">
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-emerald-400/10 text-emerald-400">
+            <svg viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+              <path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm3.03 4.28-3.5 4a.75.75 0 0 1-1.1.03l-1.75-1.75a.75.75 0 0 1 1.06-1.06l1.18 1.18 2.98-3.4a.75.75 0 1 1 1.13 1Z" />
+            </svg>
+          </span>
+          <p class="pt-1 text-sm leading-6 text-emerald-100">
+            <span class="font-semibold text-emerald-300">Great Authontication,</span>
+            This is my github profile, i have a lotof other projects, go ahead check them
+          </p>
+        </div>
+        <button
+          type="button"
+          class="shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-400/10 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+          @click="showWelcome = false">
+          Hide
+        </button>
+      </div>
+
       <p v-if="error" class="mb-6 rounded-lg border border-red-900/60 bg-red-950/30 px-4 py-3 text-sm text-red-300">
         {{ errorMessage }}
       </p>
@@ -97,6 +119,7 @@ import type { GithubProfileData } from '~~/shared/types/github';
 definePageMeta({ middleware: 'auth' });
 
 const refreshVersion = ref(0);
+const showWelcome = ref(true);
 const { user: authUser, logout: logoutAuth } = useDemoAuth();
 
 const { data: githubData, pending, error, refresh } = await useFetch<GithubProfileData>('/api/github-profile', {
